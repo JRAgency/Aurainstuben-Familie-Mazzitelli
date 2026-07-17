@@ -1,0 +1,6 @@
+# robots.txt – AurainStuben Familie Mazzitelli
+# TODO vor Livegang: Domain in der Sitemap-Zeile an die echte Domain anpassen.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aurainstuben.de/sitemap.xml

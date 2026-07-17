@@ -1,0 +1,100 @@
+/* =========================================================================
+   Consent-Management + datenschutzfreundliche Einbettungen
+   ========================================================================= */
+
+/* Skip-Link */
+.skip-link{
+  position:absolute; left:12px; top:-60px; z-index:300;
+  background:var(--ink); color:var(--paper-2); padding:12px 20px; border-radius:0 0 6px 6px;
+  font-weight:600; font-size:.9rem; transition:top .2s var(--ease);
+}
+.skip-link:focus{ top:0; outline:2px solid var(--gold); outline-offset:2px; }
+
+.sr-only{
+  position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* ---------- Consent-Overlay ---------- */
+.cc-overlay{
+  position:fixed; inset:0; z-index:250; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(18,15,13,.55); opacity:0; visibility:hidden; transition:opacity .35s var(--ease), visibility .35s;
+  padding:16px;
+}
+.cc-overlay.open{ opacity:1; visibility:visible; }
+@media (min-width:700px){ .cc-overlay{ align-items:center; } }
+
+.cc-dialog{
+  background:var(--paper-2); color:var(--ink);
+  width:100%; max-width:540px; max-height:calc(100svh - 32px); overflow-y:auto;
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);
+  transform:translateY(16px); transition:transform .4s var(--ease);
+  padding:clamp(22px,4vw,32px);
+}
+.cc-overlay.open .cc-dialog{ transform:none; }
+
+.cc-dialog h2{ font-size:1.5rem; margin-bottom:10px; }
+.cc-dialog p{ font-size:.94rem; color:var(--muted); line-height:1.6; }
+.cc-dialog p a{ color:var(--bordeaux); text-decoration:underline; }
+.cc-logo{ height:30px; width:auto; margin-bottom:16px; }
+
+.cc-actions{ display:grid; gap:10px; margin-top:22px; }
+@media (min-width:520px){ .cc-actions{ grid-template-columns:1fr 1fr; }
+  .cc-actions .cc-btn--full{ grid-column:1 / -1; } }
+.cc-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  font-family:var(--font-body); font-size:.85rem; font-weight:600; letter-spacing:.04em;
+  padding:14px 18px; border-radius:var(--radius); border:1.5px solid var(--ink);
+  background:var(--ink); color:var(--paper-2); cursor:pointer;
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  min-height:48px;
+}
+.cc-btn:hover{ transform:translateY(-2px); }
+/* Gleichwertige Gestaltung: „Nur notwendige" ist ebenso deutlich wie „Alle akzeptieren" */
+.cc-btn--secondary{ background:transparent; color:var(--ink); border-color:rgba(32,29,27,.35); }
+.cc-btn--secondary:hover{ background:var(--paper-3); }
+.cc-btn--link{ background:none; border:none; color:var(--bordeaux); min-height:auto; padding:10px; text-decoration:underline; }
+.cc-btn--link:hover{ transform:none; color:var(--bordeaux-d); }
+
+.cc-legal{ margin-top:16px; font-size:.8rem; text-align:center; }
+.cc-legal a{ color:var(--muted); text-decoration:underline; margin:0 8px; }
+
+/* ---------- Einstellungen (Kategorien) ---------- */
+.cc-cats{ margin-top:20px; display:grid; gap:12px; }
+.cc-cat{ border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; }
+.cc-cat__row{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.cc-cat__row h3{ font-family:var(--font-body); font-size:1rem; font-weight:700; }
+.cc-cat p{ margin-top:6px; font-size:.85rem; }
+.cc-cat__badge{ font-size:.72rem; font-weight:600; color:var(--olive); letter-spacing:.04em; }
+
+/* Switch */
+.cc-switch{ position:relative; width:50px; height:28px; flex-shrink:0; }
+.cc-switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.cc-switch .track{ position:absolute; inset:0; background:#cbbfa9; border-radius:20px; transition:background .25s var(--ease); }
+.cc-switch .thumb{ position:absolute; top:3px; left:3px; width:22px; height:22px; background:#fff; border-radius:50%; transition:transform .25s var(--ease); box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.cc-switch input:checked + .track{ background:var(--olive); }
+.cc-switch input:checked + .track + .thumb{ transform:translateX(22px); }
+.cc-switch input:disabled + .track{ background:var(--gold); opacity:.7; }
+.cc-switch input:focus-visible + .track{ outline:2px solid var(--bordeaux); outline-offset:2px; }
+
+.cc-hidden{ display:none!important; }
+
+/* ---------- Datenschutzfreundliche Einbettung (Zwei-Klick) ---------- */
+.embed-consent{
+  position:relative; border-radius:var(--radius-lg); overflow:hidden;
+  background:linear-gradient(135deg,#2b2724,#20201e); color:var(--paper-2);
+  min-height:340px; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:30px; gap:14px;
+}
+.embed-consent__grid{ position:absolute; inset:0; opacity:.12; background-image:
+  linear-gradient(rgba(240,228,202,.6) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(240,228,202,.6) 1px,transparent 1px); background-size:44px 44px; }
+.embed-consent > *{ position:relative; }
+.embed-consent p{ font-size:.9rem; color:rgba(240,228,202,.8); max-width:42ch; }
+.embed-consent .ec-actions{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.embed-frame{ width:100%; border:0; display:block; border-radius:var(--radius-lg); }
+
+/* Footer-Link „Cookie-Einstellungen" (als Button, sieht aus wie die anderen Footer-Links) */
+.footer-bottom [data-consent-open]{ background:none; border:0; color:inherit; font:inherit; cursor:pointer; text-decoration:none; padding:0; letter-spacing:inherit; }
+.footer-bottom [data-consent-open]:hover{ color:#fff; }
